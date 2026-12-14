@@ -1,39 +1,52 @@
-# docker-fun 🐳
+# docker-fun
 
-Repo pribadi untuk **refresh pengetahuan tentang Docker** dan **mencatat segala hal tentang Docker** supaya tidak gampang lupa.
+A personal knowledge repository dedicated to Docker and containerization. This repository serves as a structured learning journal — a place to document concepts, revisit fundamentals, and preserve practical command references for long-term retention.
 
-## 📌 Tujuan
+## Overview
 
-- Menyegarkan kembali pemahaman tentang konsep container & Docker
-- Menyimpan catatan belajar dalam bentuk markdown
-- Menyimpan contoh perintah dalam bentuk script yang bisa langsung dijalankan ulang
+The primary objectives of this repository are:
 
-## 📂 Struktur Repo
+- **Knowledge retention** — documenting Docker concepts in written form to reinforce understanding and prevent knowledge decay.
+- **Practical reference** — maintaining executable shell scripts that capture frequently used commands, ready to be reused in daily work.
+- **Progressive learning** — tracking a personal roadmap from container fundamentals toward production-grade practices.
 
-| File / Folder | Deskripsi |
+## Repository Structure
+
+| File | Description |
 | --- | --- |
-| `DOCKER-BASIC.md` | Catatan dasar Docker (container, image, daemon, dll) |
-| `docker-basic.sh` | Script kumpulan perintah dasar Docker |
-| `docker-install.sh` | Cek instalasi Docker |
-| `docker-image.sh` | Perintah seputar Docker image (pull, ls, rm) |
-| `docker-container-env.sh` | Membuat container dengan environment variable |
-| `docker-container-exec.sh` | Masuk / eksekusi perintah di dalam container |
-| `docker-container-logs.sh` | Melihat log container |
-| `docker-container-port.sh` | Port forwarding container |
-| `docker-container-status.sh` | Mengecek status container |
-| `docker-mount.sh` | Volume / mount folder ke container |
-| `docker-resource-limit.sh` | Membatasi resource (CPU, memory) container |
+| `DOCKER-BASIC.md` | Core notes on containers, images, and the Docker daemon |
+| `docker-basic.sh` | Consolidated script of fundamental Docker commands |
+| `docker-install.sh` | Verifying a Docker installation |
+| `docker-image.sh` | Image management: pull, list, remove |
+| `docker-container-env.sh` | Running containers with environment variables |
+| `docker-container-exec.sh` | Executing commands inside a running container |
+| `docker-container-logs.sh` | Inspecting container logs |
+| `docker-container-port.sh` | Container port forwarding |
+| `docker-container-status.sh` | Monitoring container status |
+| `docker-mount.sh` | Volumes and bind mounts |
+| `docker-resource-limit.sh` | Constraining container CPU and memory resources |
 
-## 🗒️ Catatan
+## Learning Roadmap
 
-Catatan akan terus bertambah seiring proses belajar. Topik selanjutnya yang ingin dipelajari:
+The following topics are planned for future documentation:
 
 - [ ] Docker Compose
-- [ ] Dockerfile & build image sendiri
-- [ ] Docker Network
-- [ ] Docker Registry / push image
-- [ ] Best practices production
+- [ ] Dockerfile and custom image builds
+- [ ] Docker networking
+- [ ] Docker Registry and image publishing
+- [ ] Production best practices
 
----
+## Usage
 
-*Dibuat untuk belajar, salah-salah dikit nggak apa-apa* 😄
+Each script corresponds to a section of the accompanying notes. To review a topic, read the relevant markdown document first, then refer to its script for the exact command syntax:
+
+```bash
+cat DOCKER-BASIC.md
+./docker-basic.sh
+```
+
+> **Note:** The scripts are intended as command references rather than turnkey automation. Review each command before execution, as some will pull images or create containers on your system.
+
+## Maintenance
+
+This repository is updated continuously as new material is studied. Contributions are not expected; it is maintained primarily as a personal reference.
