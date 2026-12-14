@@ -1,0 +1,3 @@
+# Data volume container (mongo, dsb) - jangan di-commit
+mongo-data/
+*-data/
