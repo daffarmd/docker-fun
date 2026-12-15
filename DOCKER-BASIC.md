@@ -1,26 +1,26 @@
 # Pengenalan Container
 
-Container adalah sebuah aplikasi yang berjalan di atas container manager yang berjalan diatas os bukan os itu sendiri sepertti VM, jadi dia lebih ringan dan juga lebih cepat karena tidak membutuhkan OS sendiri, ukurannya hanya MB berbeda dengan VM yang 
+Container adalah sebuah aplikasi yang berjalan di atas container manager yang berjalan diatas os bukan os itu sendiri sepertti VM, jadi dia lebih ringan dan juga lebih cepat karena tidak membutuhkan OS sendiri, ukurannya hanya MB berbeda dengan VM yang
 
-Kalau kita pakai container kita bisa mem-package  aplikasi dan dependency-nya tanpa harus menggabungkan sistem operasi
+Kalau kita pakai container kita bisa mem-package aplikasi dan dependency-nya tanpa harus menggabungkan sistem operasi
 
 Container akan menggunakan sistem operasi Host di mana container berjalan . jadi tidak perlu os lagi, beda dengan VM yang membutuhkan os di dalam os misalkan.
 
 Hypervisor : Virtual Machine Manager
 Infrastructur : Pondasi dari sebuah sistem meliputi server, jaringan, sistem operasi (os), hingga penyimpanan data .
 
-Sebelum di temukan Teknologi Container dulu di sebuah infrastruktur biasanya akan install Hypervisor dimana itu berat dan juga tidak terisolasi dan ribet karena kita cuma butuh vm nya bukan os nya juga gitu kan 
+Sebelum di temukan Teknologi Container dulu di sebuah infrastruktur biasanya akan install Hypervisor dimana itu berat dan juga tidak terisolasi dan ribet karena kita cuma butuh vm nya bukan os nya juga gitu kan
 
-# Pengenalan Docker 
+# Pengenalan Docker
 
-Docker adalah salah satu implementasi dari container manager 
+Docker adalah salah satu implementasi dari container manager
 
 # Docker Arhitecture
 
 1. Docker menggunakan arsitektur Client-Server
 2. Docker Client berinteraksi dengan Docker Daemon (server) (rest api)
 
-# Docker Install 
+# Docker Install
 
 Windows dan Mac Docker Container akan membuat sebuah virtualisasi untuk linux jadi wajib pakai Docker Desktop
 
@@ -28,9 +28,10 @@ Namun kalau linux tidak perlu Docker Desktop karena container sebenarnya bukan m
 
 Kalau di mac dan windows docker destop harus running baru bisa pakai docker namun kita bisa set pengaturannya untuk resource nya karena dia kan memakai 2 os kan jadinya karena dia run linux yaitu wsl yang run ini bertujuan agar optimal, tapi biasanya ini tidak manual karena sudah di atur oleh docker Desktop .
 
-install guide nya di https://www.docker.com/
+install guide nya di <https://www.docker.com/>
 
 setelah berhasil install cek dengan :
+
 ```
 docker version
 ```
@@ -72,9 +73,10 @@ kalau muncul client dan server seperti ini maka docker install berhasil
 
 adalah tempat menyimpan docker images
 
-kita bisa menyimpan image yang kita buat bahkan image orang lain dan bisa di gunakan di docker daemon dimanapun selama bisa terkoneksi ke Docker Registry 
+kita bisa menyimpan image yang kita buat bahkan image orang lain dan bisa di gunakan di docker daemon dimanapun selama bisa terkoneksi ke Docker Registry
 
 Contoh Docker Registry :
+
 1. Docker Hub
 2. Digital Ocean Container Registry
 3. Google Cloud Container Registry
@@ -83,25 +85,27 @@ Contoh Docker Registry :
 
 2-5 (berbayar)
 
-# Docker Image 
+# Docker Image
 
-Docker Image mirip dengan installer aplikasi yang terdiri dari  aplikasi dan dependency 
+Docker Image mirip dengan installer aplikasi yang terdiri dari aplikasi dan dependency
 Sebelum kita menjalankan di docker kita harus mendownload Docker Image aplikasi tersebut
 
 untuk melihat docker image yang ada di docker demon :
+
 ```
 docker image ls
 ```
 
 Download Docker Image :
+
 ```
 docker image pull namaimage:tag
-``` 
+```
 
 tag adalah version image nya
 
-
 Hapus DOcker Image :
+
 ```
 docker image rm namaimage:tag
 ```
@@ -112,68 +116,77 @@ jika docker image seperti installer aplikasi maka docker container mirip seperti
 
 jadi terlihat seperti installer tidak juga itu bedanya
 
-# Status Container 
+# Status Container
 
 Saat kita membuat container secara default container tesebut tidak akan berjalan
 
 cara melihat container yang sedang berjalan di docker daemon :
+
 ```
-docker container ls -a 
+docker container ls -a
 ```
 
 dan
 
 ```
-docker container ls 
+docker container ls
 ```
 
-yang -a untuk melihat semua kontainer yang berjalan dan tidak berjalan kalau tidak pakai -a dia cek yang berjalan saja 
+yang -a untuk melihat semua kontainer yang berjalan dan tidak berjalan kalau tidak pakai -a dia cek yang berjalan saja
 
 cara membuat container :
+
 ```
-docker container create --name namacontainer namaimage:tag 
+docker container create --name namacontainer namaimage:tag
 ```
 
 cara menjalankan container :
+
 ```
 docker container start containerID/namacontainer
 ```
+
 cara stop container :
+
 ```
-docker container stop containerID/namacontainer 
+docker container stop containerID/namacontainer
 ```
 
-cara hapus : 
+cara hapus :
+
 ```
 docker container rm containerID/namacontainer
 ```
 
 # Container Log
+
 kadang saat terjadi masalah kita ingin melihat detail log aplikasinya , ini bertujuan untuk debugging
 
 cara melihat log dari awal hingga akhir :
+
 ```
 docker container logs containerID/namacontainer
 ```
 
 cara melihat log realtime :
+
 ```
 docker container logs -f containerID/namacontainer
 ```
 
+# Container Exec
 
-# Container Exec 
+saat kita membuat container aplikasi yang terdapat di dalam container hanya bisa diakses dari dalam container
 
-saat kita membuat container aplikasi yang terdapat di dalam container hanya bisa diakses dari dalam container 
-
-oleh karena itu kadang kita perlu masuk ke dalam container nya itu sendiri 
+oleh karena itu kadang kita perlu masuk ke dalam container nya itu sendiri
 
 unutk masuk ke dalam container kita menggunakan vitur container exec dimana digunakan untuk esekusi code program yang terdapat di dalam container
 
 ```
 docker container exec -i -t   containerID/namacontainer /bin/bash
 ```
-rata2 semua apk di buat dari linux dimana di linux ada bash script nya 
+
+rata2 semua apk di buat dari linux dimana di linux ada bash script nya
 
 -i adalah argument interaktif, menjaga input tetap aktif (apa yang kita kirimkan di kirimkan ke esekusi bash nya)
 
@@ -190,40 +203,44 @@ Artinya sistem Host (misal laptop kita) tidak bisa mengaskes aplikasi yang ada d
 Biasanya sebbuah aplikai berjalan pada port tertentu misal saat kita menjalankan aplikasi redis dia berjalan di 6379 kita bisa melihat port apa yang di gunakan ketika melihat semua daftar container
 
 ## Gimana caranya akses Container?
+
 ### Port Forwadding
 
-Docker memiliki kemampuan untuk melakukan port Forwadding yaitu meneruskan sebuah port yang terdapat di sistem host nya ke dalam docker container 
+Docker memiliki kemampuan untuk melakukan port Forwadding yaitu meneruskan sebuah port yang terdapat di sistem host nya ke dalam docker container
 
-Cara ini cocok jika kita ingin  mengekspos port yang terdapat di container ke luar melalui sistem Host nya
+Cara ini cocok jika kita ingin mengekspos port yang terdapat di container ke luar melalui sistem Host nya
 
 Untuk melakukan port forwadding container harus di port sedari awal, jadi kalau sudah punya container tapi belum di port forwadding maka harus membuat dari awal :
+
 ```
 docker container create ---name namacontainer --publish posthost:portcontainer image:tag
 ```
 
 jika ingin melakukan port forwadding lebih dari satu, kita bisa tambahkan dua kali parameter :
+
 ```
---publish 
+--publish
 ```
 
 --publish juga bisa disingkat menjadi -p
 
-# Container Environment Variable 
+# Container Environment Variable
 
-Saat membuata aplikasi, menggunakan environtment variable adalah salah satu teknik agar konfigurasi aplikasi bisa diubah secara dinamis 
+Saat membuata aplikasi, menggunakan environtment variable adalah salah satu teknik agar konfigurasi aplikasi bisa diubah secara dinamis
 
-Dengan menggunakan environtment variable, kita bisa mengubah-ubah konfigurasi aplikasi, tanpa harus mengubah kode aplikasinya lagi 
+Dengan menggunakan environtment variable, kita bisa mengubah-ubah konfigurasi aplikasi, tanpa harus mengubah kode aplikasinya lagi
 
 Docker Container memiliki parameter yang bisa kita gunakan untuk mengirim environtment variable ke aplikasi yang terdapat di dalam container
 
 ## Menambah Environment Variable
 
 bisa menggunakan perintah --env atau -e :
+
 ```
 docker container create --name namacontainer --env KEY="value" --env KEY="value" image:tag
 ```
 
---env bisa banyak jika mau dua bisa seperti contoh . 
+--env bisa banyak jika mau dua bisa seperti contoh .
 
 # Container Stats
 
@@ -231,7 +248,8 @@ Saat menjalankan beberapa container di sistem host penggunaan resource seperti C
 
 Kadang kita ingin melihat detail penggunaan dari resource untuk tiap container nya
 
-jalankan : 
+jalankan :
+
 ```
 docker container stats
 ```
@@ -250,40 +268,285 @@ Saat membuat container kita bisa set memory yang ingin di pakai dengan menggunak
 
 ## CPU
 
-Kita juga bisa set cpu yang ingin digunakan dengan menggunakan parameter --cpus, jika misal kita set nilai 1.5, artinya container bisa menggunakan satu dan setengah CPU core 
+Kita juga bisa set cpu yang ingin digunakan dengan menggunakan parameter --cpus, jika misal kita set nilai 1.5, artinya container bisa menggunakan satu dan setengah CPU core
 
 ```
 docker container create --name smallnginx --memory 100m --cpus 0.5 --publish 8081:80 nginx:latest
 ```
+
 # Bind Mounts
 
 Bind Mounts merupakan kemampuan untuk melakukan mounting (sharing) file atau folder yang terdapat di sistem host ke container yang terdapat di docker
 
-Fitur ini sangat berguna ketika misal kita ingin mengirim konfigurasi dari luar container atau misal menyimpan data yang dibuat di aplikasi di dalam container ke dalam folder di sistem host 
+Fitur ini sangat berguna ketika misal kita ingin mengirim konfigurasi dari luar container atau misal menyimpan data yang dibuat di aplikasi di dalam container ke dalam folder di sistem host
 
-Jika file atau folder tidak ada di sistem host secara otomatis akan dibuatkan oleh Docker 
+Jika file atau folder tidak ada di sistem host secara otomatis akan dibuatkan oleh Docker
 
 Untuk melakuka mounting bisa menggunakan parameter --mount ketika membuat container
 
 ## Parameter Mount
+
 1. type = tipe mount, bind atau volume
-2. source = lokasi file atau folder di sistem host 
+2. source = lokasi file atau folder di sistem host
 3. destination = lokasi file atau folder di container
 4. readonly = jika ada maka file atau folder hanya bisa dibaca di container tidak bisa ditulis
 
 Cara mounting bisa menggunakan :
+
 ```
 docker container create --name namacontainer --mount "type=bind,souce=folder,destination=folder,readonly" image:tag
 ```
 
 # Docker Volume
 
-Fitur Bind Mounts sudah ada sejak docker versi awal, di versi terbaru direkomendasikan menggunakan Docker Volume 
+Fitur Bind Mounts sudah ada sejak docker versi awal, di versi terbaru direkomendasikan menggunakan Docker Volume
 
-Docker Volume mirip dengan bind mounts, bedanya adalah terdapat management volume, dimana kita bisa membuat volume, melihat daftar volume, dan menghapus volume 
+Docker Volume mirip dengan bind mounts, bedanya adalah terdapat management volume, dimana kita bisa membuat volume, melihat daftar volume, dan menghapus volume
 
 Volume sendiri bisa dianggap storage yang digunakan untuk menyimpan data, bedanga dengan bind mounts, pada bind mounts, data disimpan pada sistem hosy, sedangkan pada volume, data di manage oleh Docker
 
 ## Melihat Docker Volume
 
+Saat kita membuat container, dimanakah data di dalam container itu disimpan?, secara default semua data container disimpan di dalam volume
 
+Jika kita coba melihat docker volume, kita akan lihat bahwa ada banyak volume yang sudah terbuat, walaupun kita belum pernah membuatnya sama sekali
+
+Kita bisa gunakan perintah berikut untuk melihat daftar volume :
+
+```
+docker volume ls
+```
+
+Untuk membuat volume :
+
+```
+docker volume create namavolume
+```
+
+Untuk hapus volume (pastikan volume tidak di gunakan) :
+
+```
+docker volume rm namavolume
+```
+
+# Container Volume
+
+Volume yang sudah kita buat, bisa kita gunakan di container
+
+Keuntungan menggunakan volume adalah, jika container kita hapus, data akan tetap aman di volume
+
+Cara menggunakan volume sama dengan bind mount, kita bisa menggunakan parameter --mount namun dengan menggunakan type volume dan souce nama volume
+
+Jadi kalau bind mount disimpan di host nya kalau volume disimpan di docker
+
+```
+docker volume create mongodata
+```
+
+```
+docker container create --name mongovolume --publish 27019:27017 --mount "type=volume,source=mongovolume,destination=/data/db" --env MONGO_INITDB_ROOT_USERNAME=daffa --env MONGO_INITDB_ROOT_PASSWORD=abogoboga mongo:latest
+```
+
+# Backup Volume
+
+Sayangnya, sampai saat ini, tidak ada cara otomatis melakukan backup volume yang sudah kita buat
+
+Namun kita bisa memanfaatkan container untuk melakukan backup data yang ada di dalam volume ke dalam archive seperti zip atau tar.gz
+
+## Tahapan Melakukan Backup
+
+Matikan container yang menggunakan volume yang ingin kita backup
+
+Buat Container baru dengan dua mount, volume yang ingin kita backup, dan bind mount folder dari sistem host
+
+Lakukan backup menggunakan container dengan cara mengarchive isi volume, dan simpan di bind mound folder
+
+Isi file backup sekarang ada di folder sistem host
+
+Delete container yang kita gunakan untuk melakuka backup
+
+## Menjalankan COntainer Secara Langsung (efektif)
+
+Melakukan backup secara manual agak sedikit ribet karena kita harus start container terlebih dahulu, setelah backup, hapus containe nya lagi
+
+Kita bisa menggunakan perintah run untuk menjalankan perintah di container dan gunakan parameter --rm untuk melakukan otomatisasi remove container setelah perintahnya selesai berjalan
+
+```
+docker container run --rm --name ubuntu --mount "type=bind,source=/home/daffarmd/afun/docker-fun/backup/,destination=/backup" --mount "type=volume,source=mongovolume,destination=/data" ubuntu:latest tar cvf /backup/backup.tar.gz /data
+```
+
+Kenapa ubuntu karena kita membutuhkan image yang bisa triger images itu off secara otomatis
+
+Pastikan container yang memakai volume tersebut sudah dihentikan (stop) sebelum proses backup, agar tidak ada proses tulis (write) yang sedang berjalan dan hasil backup tetap aman tanpa corrupt.
+
+# Restore Volume
+
+Setelah melakukan backup volume ke dalam file archive kita bisa menyimpan file archive backup tersebut ke tempat yang lebih aman misal ke cloud storage
+
+sekarang kita akan coba melakukan restore data backup ke volume baru untuk memastikan data backup yang kita lakukan tida corrupt
+
+## Tahapan untuk melakuka restore
+
+Buat volume baru untuk lokasi restore data backup
+
+buat container baru dengan dua mount, volume baru untuk restore backup, dan bind mount folder dari sistem host(lokal) yang berisi file backup
+
+Lakukan restore menggunakan containder dengan cara meng extract isi backup file ke dalam volume
+
+Isi file backup sekarang sudah di restore ke volume
+
+Delete container yang kita gunakan untuk melakukan restore
+
+Volume baru yang berisi data backup siap digunakan oleh container baru
+
+# Docker Network
+
+Saat kita membuat container di docker secara default container akan saling terisolasi satu sama lain, jadi kita mencoba memanggil antar container, bisa dipastikan bahwa kita tidak akan bisa melakukanya
+
+Docker memiliki fitur Network yang bisa digunakan untuk membuat jaringan di dalam docker
+
+Docker menggunakan Network, kita bisa mengkoneksikan container satu dengan container lain dalam satu Network yang sama
+
+Jika beberapa container tedapat pada satu Network yang sama, maka secara otomatis container tersebut saling berkomunikasi
+
+## Network Driver
+
+Saat kita membuat Network di docker, kita perlu menentukan driver yang ingin kita gunakan, ada banyak driver yang bisa kita gunakan, tapi kadang ada syarat sebuah driver network bisa kita gunakan
+
+Bridge, yaitu driver yang digunakan untuk membuat network secara virtual yang memungkinkan container yang terkoneksi di bridge network yang sama saling berkomunikasi
+
+Host, yaitu driver yang digunakan untuk membuat network yang sama dengan sistem host, host jalan di docker linux, tidak bisa digunakan di mac atau windows
+
+None, yaitu driver untuk membuat network yang tidak bisa berkomunikasi
+
+untuk cek list network yang ada pakai :
+
+```
+docker network ls
+```
+
+untuk membuat network :
+
+```
+docker network create --driver namadriver namanetwork
+```
+
+Untuk hapu network :
+
+```
+docker network rm namanetwork
+```
+
+# Container Network
+
+Setelah kita membuat network kita bisa menambahkan container ke network
+
+Container yang terdapat di dalam network yang sama bisa saling berkomunikasi (tergantung jenis driver network nya)
+
+Container bisa mengakses container lain dengan menyebutkan hostname dari container nya, yaitu nama container nya
+
+## Membuat container dengan network
+
+tambahkan --network ketika membuat container :
+
+```
+docker container create --name namacontainer --network namanetwork image:tag
+```
+
+Menghapus container dari network:
+
+```
+docker network disconnect mongonetwork mongodb
+```
+
+Menambahkan container ke network:
+
+```
+docker network connect mongonetwork mongodb
+```
+
+# Inspect
+
+Setelah kita download image, atau membuat network, volume dan container/ Kadang kita ingin melihat detail dari tiap hal tersebut.
+
+Misal kita ingin melihat detail dari image, perintah apa yang digunakan oleh image tersebut? environtment variable apa yang digunakan? atau port apa yang digunakan?
+
+Misal kita juga ingin melihat detail dari container, Volume apa yang digunakan? Environment variable apa yang digunakan? port forwarding apa yang digunakan? dan lain-lain
+
+Docker memiliki fitur bernama inspect, yang bisa digunakan di image, container, volume dan network
+
+Dengan fitur ini, kta bisa melihat detail dari tiap hal yang ada di docker
+
+## Menggunakan Inspect
+
+Image : docker image inspect namaimage
+
+Container : docker container inspect namacontainer
+
+Volume : docker volume inspect namavolume
+
+Network : docker network inspect namanetwork
+
+# Prune
+
+Docker memiliki fitur bernama Prune, yang bisa digunakan untuk menghapus data yang tidak digunakan
+
+Misal container yang sudah stop, image yang dangling, network yang tidak dipakai container mana pun, volume yang tidak terpakai, build cache dan lain-lain
+
+Semakin lama kita pakai docker, semakin banyak "sampah" yang menumpuk (sisa-sisa percobaan seperti container yang sudah stop atau anonymous volume) yang memakan disk, jadi prune berguna untuk bersih-bersih
+
+Tiap jenis data ada perintah prune nya sendiri-sendiri :
+
+```
+docker container prune
+```
+
+Menghapus container yang sudah stop, container yang sedang berjalan aman tidak akan terhapus
+
+```
+docker image prune
+```
+
+Menghapus image yang dangling, yaitu image yang tag nya jadi `<none>` (biasanya sisa rebuild image)
+
+```
+docker network prune
+```
+
+Menghapus network yang tidak digunakan oleh container mana pun
+
+```
+docker volume prune
+```
+
+Menghapus volume yang tidak terpakai
+
+```
+docker builder prune
+```
+
+Menghapus build cache
+
+```
+docker system prune
+```
+
+Gabungan semuanya sekaligus : stopped container + network yang tidak terpakai + dangling image + build cache. Catatan : volume secara default TIDAK ikut terhapus, volume baru dihapus kalau kita tambahkan --volumes
+
+Semua perintah prune akan meminta konfirmasi (y/N) dulu sebelum menghapus, jadi tidak langsung hapus begitu saja. Kalau ingin skip konfirmasi (misal untuk automation/script) bisa tambahkan -f atau --force
+
+## Hati-Hati Prune
+
+Prune menghapus data secara permanen dan tidak bisa dikembalikan, jadi harus hati-hati :
+
+1. `docker image prune -a` akan menghapus SEMUA image yang tidak dipakai container apa pun, bukan cuma yang dangling, akibatnya kita harus download ulang image nya
+
+2. `docker volume prune` adalah yang paling berbahaya, volume yang "tidak terpakai" bisa jadi sebenarnya berisi data penting, misal volume database yang containernya cuma sedang stop. Sejak Docker 23, volume prune secara default hanya menghapus anonymous volume (yang namanya acak/hex panjang), named volume baru ikut dihapus kalau ditambah -a atau --all
+
+3. `docker system prune --volumes` lebih berbahaya lagi karena volume juga ikut dihapus
+
+Sebelum prune ada baiknya cek dulu berapa banyak "sampah" yang ada dengan perintah berikut (read-only, tidak menghapus apa pun) :
+
+```
+docker system df
+```

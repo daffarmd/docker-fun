@@ -1,3 +1,6 @@
 # Data volume container (mongo, dsb) - jangan di-commit
 mongo-data/
 *-data/
+
+# Hasil backup volume (file besar, jangan di-commit)
+backup/

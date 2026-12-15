@@ -25,6 +25,12 @@ The primary objectives of this repository are:
 | `docker-container-status.sh` | Monitoring container status |
 | `docker-mount.sh` | Volumes and bind mounts |
 | `docker-resource-limit.sh` | Constraining container CPU and memory resources |
+| `docker-network.sh` | Creating and managing Docker networks |
+| `docker-volume.sh` | Using volumes with containers |
+| `docker-volume-backup.sh` | Backing up volume data to the host |
+| `docker-volume-restore.sh` | Restoring backup data into a new volume |
+| `docker-inspect.sh` | Inspecting image, container, volume, and network details |
+| `docker-prune.sh` | Prune command reference for cleaning unused data (destructive commands commented out) |
 
 ## Learning Roadmap
 
@@ -32,7 +38,7 @@ The following topics are planned for future documentation:
 
 - [ ] Docker Compose
 - [ ] Dockerfile and custom image builds
-- [ ] Docker networking
+- [x] Docker networking
 - [ ] Docker Registry and image publishing
 - [ ] Production best practices
 
