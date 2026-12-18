@@ -487,6 +487,79 @@ Volume : docker volume inspect namavolume
 
 Network : docker network inspect namanetwork
 
+# Docker Run
+
+Perintah `docker container create` hanya membuat container tanpa menjalankannya, sehingga kita perlu menjalankan `docker container start` secara terpisah. Docker menyediakan perintah `docker run` yang menggabungkan kedua langkah tersebut (create + start) menjadi satu perintah.
+
+Berikut adalah flag-flag umum yang sering digunakan pada `docker run`:
+
+## Flag -d (Detach)
+
+Secara default, `docker run` akan menjalankan container di foreground (attached), artinya terminal kita akan "terkunci" menampilkan log container. Dengan menambahkan flag `-d` atau `--detach`, container akan berjalan di background sehingga terminal bisa tetap kita gunakan untuk perintah lain.
+
+```
+docker run -d --name namacontainer image:tag
+```
+
+## Flag -e (Environment Variable)
+
+Flag `-e` atau `--env` digunakan untuk mengirim environment variable ke dalam container. Ini sangat berguna untuk konfigurasi aplikasi seperti password database, mode debug, dll. Bisa digunakan berkali-kali untuk multiple variables.
+
+```
+docker run -d --name namacontainer -e KEY1="value1" -e KEY2="value2" image:tag
+```
+
+## Flag -p (Port Publishing / Port Forwarding)
+
+Flag `-p` atau `--publish` digunakan untuk memetakan port dari host ke container (`host_port:container_port`). Tanpa ini, aplikasi di dalam container tidak bisa diakses dari luar container.
+
+Bentuk lengkapnya mendukung binding address spesifik:
+
+```
+-p 127.0.0.1:3306:3306   # Hanya bisa diakses dari localhost host
+-p 3306:3306             # Bisa diakses dari semua interface host
+```
+
+Mengikat ke `127.0.0.1` lebih aman karena port hanya terbuka di localhost, tidak terekspos ke jaringan publik.
+
+## Flag -v (Volume)
+
+Flag `-v` adalah bentuk singkat dari `--mount type=volume`. Digunakan untuk mounting named volume atau bind mount ke container. Formatnya:
+
+```
+-v namavolume:/path/di/container          # Named volume
+-v /path/host:/path/container             # Bind mount
+-v namavolume:/path/container:ro          # Read-only
+```
+
+Keuntungan menggunakan named volume: data tetap aman meskipun container dihapus, dan dikelola oleh Docker.
+
+## Contoh Lengkap: MySQL Container
+
+Berikut contoh penggunaan gabungan flag `-d`, `-e`, `-p`, dan `-v` untuk menjalankan MySQL:
+
+```
+docker run -d \
+    --name mysql-dev \
+    -e MYSQL_ROOT_PASSWORD=rootpass \
+    -e MYSQL_DATABASE=app_dev \
+    -p 127.0.0.1:3306:3306 \
+    -v mysql_dev_data:/var/lib/mysql \
+    mysql:latest
+```
+
+Penjelasan per baris:
+
+- `-d` : Jalankan container di background (detach)
+- `--name mysql-dev` : Beri nama container "mysql-dev"
+- `-e MYSQL_ROOT_PASSWORD=rootpass` : Set password root MySQL
+- `-e MYSQL_DATABASE=app_dev` : Buat database "app_dev" otomatis saat pertama kali start
+- `-p 127.0.0.1:3306:3306` : Map port 3306 container ke localhost:3306 di host (hanya bisa diakses lokal)
+- `-v mysql_dev_data:/var/lib/mysql` : Mount named volume untuk menyimpan data MySQL secara persisten
+- `mysql:latest` : Image yang digunakan
+
+> **Catatan:** Jika volume `mysql_dev_data` belum ada, Docker akan membuatnya secara otomatis. Data di dalam volume tetap aman meskipun container dihapus dengan `docker rm`.
+
 # Prune
 
 Docker memiliki fitur bernama Prune, yang bisa digunakan untuk menghapus data yang tidak digunakan
